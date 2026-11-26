@@ -1,0 +1,33 @@
+# KOSDAQ desk: the example mandate's deep-value pod, plus a growth pod
+# (Lynch, Druckenmiller) in place of earnings-drift, which needs historical
+# consensus surprises Naver does not serve. Long-only: no retail shorting.
+schema_version: 2
+name: kosdaq-fund
+strategies:
+  - name: deep-value
+    blend: {mode: long_only}
+    weight: 0.6
+    models:
+      - name: graham
+        weight: 2.0
+      - name: buffett
+      - name: munger
+  - name: growth
+    blend: {mode: long_only}
+    weight: 0.4
+    models:
+      - name: lynch
+      - name: druckenmiller
+risk:
+  max_position_pct: 0.25
+  max_gross_exposure: 1.0
+  halve_drawdown_pct: 0.10
+  max_drawdown_pct: 0.20
+costs:
+  spread_bps: 15              # half-spread + KRX sell tax/fees, roughly
+  commission_per_share: 0.0
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+capital: 100000000            # KRW 100M
+rebalance: weekly
+benchmark: KOSDAQ
