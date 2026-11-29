@@ -1,0 +1,142 @@
+<title>코스닥 AI 펀드 백테스트</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; summary numbers, curve, then the ten names as a ledger. */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --fg:#1b211f; --muted:#5f6a66; --line:#dfe3e0;
+  --fund:#0f6b5c; --bench:#9aa39f; --up:#c0392b; --down:#1f5fbf; --warn:#a8650a; --chipbg:#eef1ef;
+  --sans:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111614; --surface:#18201d; --fg:#e7ece9; --muted:#9aa6a1; --line:#2a3430;
+  --fund:#4fc3a8; --bench:#6c7773; --up:#ef6f60; --down:#6fa2ef; --warn:#e0a24a; --chipbg:#222b28; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111614; --surface:#18201d; --fg:#e7ece9; --muted:#9aa6a1; --line:#2a3430;
+  --fund:#4fc3a8; --bench:#6c7773; --up:#ef6f60; --down:#6fa2ef; --warn:#e0a24a; --chipbg:#222b28; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.65 var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main>*{min-width:0}
+main{max-width:860px;margin:0 auto;padding-block:32px 56px;display:grid;gap:36px}
+h1{font-size:clamp(26px,4.5vw,34px);line-height:1.2;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:19px;margin:0 0 12px;text-wrap:balance}
+p{margin:0;max-width:65ch}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.lede{color:var(--muted);margin-top:10px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kpi{background:var(--surface);padding:14px 16px;display:grid;gap:2px}
+.kpi b{font:500 24px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.kpi span{font-size:12.5px;color:var(--muted)}
+@media (max-width:620px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.neg{color:var(--down)} .pos{color:var(--up)}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 14px 8px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin-bottom:6px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+svg text{fill:var(--muted);font:11px var(--mono)}
+.points{display:grid;gap:14px}
+.point{display:grid;grid-template-columns:28px 1fr;gap:10px}
+.point .k{font:600 13px var(--mono);color:var(--fund);padding-top:2px}
+.point p b{font-weight:600}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.03em}
+tr:last-child td{border-bottom:0}
+td.r{text-align:right}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chip{font:500 11.5px var(--mono);padding:2px 7px;border-radius:999px;background:var(--chipbg);color:var(--muted);white-space:nowrap}
+.chip.b{background:color-mix(in srgb,var(--up) 16%,transparent);color:var(--up)}
+.chip.s{background:color-mix(in srgb,var(--down) 16%,transparent);color:var(--down)}
+.held{font-size:12px;color:var(--fund);font-weight:600}
+details{margin-top:4px} summary{cursor:pointer;font-size:12.5px;color:var(--muted)}
+summary:focus-visible{outline:2px solid var(--fund);outline-offset:2px}
+.why{display:grid;gap:4px;margin-top:6px;font-size:13px;color:var(--muted)}
+.why b{color:var(--fg);font-weight:600}
+.note{border-left:3px solid var(--warn);padding:4px 0 4px 14px;display:grid;gap:8px;font-size:14px;color:var(--muted)}
+.note b{color:var(--fg)}
+footer{font-size:12.5px;color:var(--muted)}
+</style>
+<main>
+<header>
+  <div class="eyebrow">ai-hedge-fund · 코스닥 시가총액 상위 10종목 · <span id="period"></span></div>
+  <h1>코스닥 AI 펀드 백테스트</h1>
+  <p class="lede">그레이엄·버핏·멍거(가치 60%)와 린치·드러켄밀러(성장 40%)가 매주 판단하고, 자본 1억 원으로 매수만 하는 규칙입니다. 판단 150건은 API 대신 이 Claude 세션이 회사 이름과 날짜를 가린 재무 숫자만 보고 내렸습니다.</p>
+</header>
+
+<section class="kpis" aria-label="핵심 결과">
+  <div class="kpi"><b id="k-fund" class="num"></b><span>펀드 수익률</span></div>
+  <div class="kpi"><b id="k-bench" class="num"></b><span>코스닥 지수</span></div>
+  <div class="kpi"><b id="k-ew" class="num"></b><span>10종목 똑같이 들고 있기</span></div>
+  <div class="kpi"><b id="k-inv" class="num"></b><span>평균 주식 비중</span></div>
+</section>
+
+<section class="chart">
+  <div class="legend"><span><i style="background:var(--fund)"></i>펀드 자산</span><span><i style="background:var(--bench)"></i>코스닥 (같은 1억 원 기준)</span><span><i style="background:color-mix(in srgb,var(--fund) 25%,transparent);height:10px"></i>주식 비중</span></div>
+  <svg id="chart" viewBox="0 0 820 300" role="img" aria-label="펀드 자산과 코스닥 지수 추이" width="100%"></svg>
+</section>
+
+<section>
+  <h2>결과를 한 줄씩</h2>
+  <div class="points">
+    <div class="point"><span class="k">1</span><p><b>지수보다 덜 잃었지만, 고른 종목이 좋아서는 아닙니다.</b> 가치 투자자 셋이 거의 모든 종목을 너무 비싸거나 적자라고 봐서, 돈의 대부분이 현금으로 남았습니다. 평균 주식 비중이 30%도 안 됐고, 지수가 크게 빠진 구간을 현금으로 피했습니다.</p></div>
+    <div class="point"><span class="k">2</span><p><b>산 종목은 지수만큼 떨어졌습니다.</b> 보유한 리노공업 −50%, 에코프로 −51%, 알테오젠 −32%로, 세 종목 모두 손실이었습니다(4월 1일부터 지금까지 기준).</p></div>
+    <div class="point"><span class="k">3</span><p><b>가장 많이 오른 두 종목을 놓쳤습니다.</b> 주성엔지니어링 +141%, 심텍 +102%는 P/E가 수백 배이거나 이익이 거의 없어서 다섯 명 모두 사지 않았습니다. 그래서 10종목을 똑같이 사서 들고만 있었어도 결과가 펀드보다 나았습니다.</p></div>
+    <div class="point"><span class="k">4</span><p><b>손실 제한 규칙이 두 번 작동했습니다.</b> 고점 대비 10% 손실에서 비중을 절반으로 줄였고, 20%에서 전부 현금으로 바꿨습니다(11월 9일, 11월 20일).</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>종목별 판단</h2>
+  <p class="lede" style="margin:0 0 12px">AI 투자자 다섯 명의 마지막 판단(<span id="asof"></span> 기준)입니다. 숫자는 확신도이고, 빨강은 사자, 파랑은 팔자입니다. 기간 수익률은 4월 1일 종가부터 계산했습니다.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>종목</th><th class="r">기간 수익률</th><th>펀드 보유</th><th>그레이엄 · 버핏 · 멍거 · 린치 · 드러켄밀러</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</section>
+
+<section class="note">
+  <b>이 결과를 읽을 때 주의할 점</b>
+  <span>AI 판단은 이 세션의 Claude가 직접 내렸습니다. 같은 프롬프트를 API로 보내면 결과가 달라질 수 있고, 다시 돌려도 똑같이 나온다는 보장은 없습니다.</span>
+  <span>회사 이름과 날짜를 가렸지만, 판단한 쪽이 어떤 종목으로 돌리는지는 알고 있었습니다. 숫자만 보고 판단하려고 했지만, 사전 지식이 완전히 배제됐다고 단정할 수는 없습니다.</span>
+  <span>실적 공개일은 추정값입니다(연간 다음 해 3월 31일, 분기 분기말 +45일). 재무 기록이 3~5개 기간뿐이고, 기간도 8개월이라 통계적으로 의미 있는 성적표는 아닙니다. 투자자별 적중률은 1년 보유 기준이라 아직 매길 수 없습니다.</span>
+  <span>교육·연구용 실험입니다. 실제 투자 판단에 쓰지 마세요.</span>
+</section>
+
+<footer>데이터: 네이버 금융(수정주가, 재무). 엔진: ai-hedge-fund 2.7.2 + examples/kosdaq. 거래비용 편도 0.15% 반영.</footer>
+</main>
+<script>
+const D={"dates": ["2026-04-01", "2026-04-02", "2026-04-03", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-13", "2026-04-14", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-20", "2026-04-21", "2026-04-22", "2026-04-23", "2026-04-24", "2026-04-27", "2026-04-28", "2026-04-29", "2026-04-30", "2026-05-04", "2026-05-06", "2026-05-07", "2026-05-08", "2026-05-11", "2026-05-12", "2026-05-13", "2026-05-14", "2026-05-15", "2026-05-18", "2026-05-19", "2026-05-20", "2026-05-21", "2026-05-22", "2026-05-26", "2026-05-27", "2026-05-28", "2026-05-29", "2026-06-01", "2026-06-02", "2026-06-04", "2026-06-05", "2026-06-08", "2026-06-09", "2026-06-10", "2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-19", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-26", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-03", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27"], "nav": [100000000, 99922440, 101958499, 101265398, 101615487, 104026948, 103051114, 102325934, 101963942, 101758743, 103066016, 103278815, 103369514, 104052938, 104794559, 104619446, 104390323, 104980759, 103696974, 104134428, 104255743, 104164903, 104747213, 104331516, 103418228, 102263390, 101341882, 100742235, 101365907, 103559481, 100226585, 99521401, 98916271, 98432213, 100142445, 102608304, 103268961, 102624200, 101658388, 100934568, 100070652, 98888387, 99500921, 97212579, 92960335, 96583980, 95869859, 97166026, 97604671, 97827228, 97664478, 98535074, 97572252, 96806358, 96514126, 93704662, 95854858, 95885180, 93234328, 97043874, 95126484, 93238225, 91392774, 91543280, 90411300, 90094076, 88992034, 88874946, 90066088, 89655942, 88694902, 89743908, 88617654, 87791588, 88051617, 88203860, 89782804, 88798477, 89338896, 87782264, 86791376, 86669215, 88721650, 88556775, 89805920, 90300420, 90797420, 91132920, 93145420, 92493154, 92334854, 92374554, 92349554, 91374554, 91411444, 91889244, 90546844, 91044044, 91217444, 91247444, 91847844, 91666644, 91754044, 91117971, 90371571, 90322371, 90784371, 91097571, 91028992, 91888192, 91767792, 90999292, 90160692, 90770019, 90711919, 91011119, 91245119, 91237919, 92105501, 91956801, 91552401, 91812701, 91820001, 93625701, 94623801, 95767401, 94811543, 95605543, 91102443, 92184405, 91801605, 89387905, 90422705, 91500305, 89947141, 90245041, 88998441, 87892341, 87302041, 88372817, 88934217, 88036017, 86614717, 87323717, 86478851, 87649951, 85779151, 84798151, 83430901, 84524251, 84524251, 84524251, 84524251, 84524251, 84472867, 85167117, 86010467, 83608367, 83596946, 83596946, 83596946, 83596946, 83596946], "bench": [100000000, 94638858, 95302729, 93835224, 92881972, 97641061, 96400222, 97979717, 98536078, 100510670, 103247684, 104191976, 104825387, 105256321, 105630812, 105818058, 105207941, 107853572, 109855041, 108905374, 109324661, 106824168, 108740526, 108420685, 107436077, 108201186, 108167142, 105654106, 105442671, 106711283, 101222025, 99543980, 97149205, 94614668, 99085273, 104027128, 105047573, 101518572, 98941031, 96292713, 94073537, 91923346, 94046659, 89809887, 81652601, 86707341, 85257754, 89316239, 92193911, 92640076, 91264850, 92454622, 89674604, 86598040, 86760200, 79872422, 81466251, 79540038, 76275332, 82475049, 82081743, 83261660, 77650558, 77801967, 75890089, 74470963, 70329158, 71135480, 75026429, 71615689, 70237775, 74309699, 70941963, 67161211, 67492698, 67291118, 70802200, 67033991, 68524790, 63238008, 59370352, 57766668, 64484223, 66060134, 69945708, 71636295, 71822645, 71566414, 76553065, 76854988, 76950850, 77171245, 77465104, 74737050, 73864430, 75336415, 71846835, 72867279, 74105431, 74080345, 75046140, 75114229, 74745113, 73576842, 72029601, 70795929, 72882510, 73661058, 72737372, 74393915, 74980738, 73522192, 72281352, 72784855, 73104696, 73660162, 74102743, 74922504, 74753176, 75658048, 75846190, 76134674, 76682076, 80120590, 80030999, 82416814, 80491498, 79939615, 76080023, 74990593, 73812468, 68162841, 71205361, 72469494, 70057697, 71024387, 68456701, 67344873, 65151678, 66640685, 69099966, 67482843, 64898135, 65792256, 63107205, 64053289, 60779623, 57720977, 57246143, 59812037, 63170815, 62403017, 62683438, 59636439, 58239710, 59381999, 61353008, 57847301, 56930782, 59657045, 58291673, 58745901, 63519325], "inv": [0.0, 0.399, 0.411, 0.407, 0.395, 0.409, 0.404, 0.399, 0.397, 0.394, 0.402, 0.403, 0.403, 0.407, 0.398, 0.397, 0.395, 0.399, 0.391, 0.396, 0.396, 0.396, 0.399, 0.399, 0.394, 0.387, 0.382, 0.39, 0.394, 0.407, 0.387, 0.383, 0.398, 0.395, 0.406, 0.42, 0.424, 0.398, 0.392, 0.388, 0.383, 0.398, 0.402, 0.388, 0.36, 0.199, 0.193, 0.204, 0.207, 0.209, 0.397, 0.402, 0.396, 0.392, 0.39, 0.396, 0.409, 0.41, 0.393, 0.417, 0.394, 0.382, 0.369, 0.37, 0.362, 0.199, 0.189, 0.188, 0.198, 0.195, 0.196, 0.205, 0.195, 0.187, 0.195, 0.196, 0.21, 0.202, 0.206, 0.197, 0.188, 0.187, 0.206, 0.204, 0.198, 0.203, 0.207, 0.21, 0.227, 0.197, 0.196, 0.196, 0.196, 0.187, 0.229, 0.233, 0.221, 0.225, 0.227, 0.227, 0.232, 0.231, 0.231, 0.224, 0.218, 0.217, 0.221, 0.224, 0.228, 0.235, 0.234, 0.228, 0.221, 0.228, 0.228, 0.23, 0.232, 0.232, 0.228, 0.227, 0.224, 0.226, 0.226, 0.241, 0.249, 0.258, 0.458, 0.462, 0.436, 0.228, 0.225, 0.204, 0.213, 0.222, 0.228, 0.231, 0.22, 0.21, 0.205, 0.229, 0.233, 0.226, 0.213, 0.219, 0.226, 0.236, 0.219, 0.21, 0.197, 0.0, 0.0, 0.0, 0.0, 0.0, 0.246, 0.252, 0.259, 0.238, 0.0, 0.0, 0.0, 0.0, 0.0], "m": {"total_return_pct": -0.164031, "annualized_return_pct": -0.238651, "sharpe_ratio": -1.269, "max_drawdown_pct": 0.205274, "benchmark_return_pct": -0.364807, "excess_return_pct": 0.200776, "n_cycles": 35, "n_orders": 70, "traded_notional": 239676053.92, "trading_cost": 487131.23}, "stocks": [{"t": "196170", "name": "알테오젠", "ret": -0.32094353109363827, "held": ["2026-04-01", "2026-08-10"], "sig": {"graham": {"v": -0.55, "why": "P/E 58로 내려왔지만 여전히 보수적 기준의 세 배다. 재무는 튼튼, 가격은 아니다."}, "buffett": {"v": 0.0, "why": "ROE 46%, 부채비율 0.36. 사업은 탁월하다. P/E 58은 아직 공정가격을 넘는다."}, "munger": {"v": 0.0, "why": "훌륭한 사업이지만 이 값에 사고 싶지는 않다."}, "lynch": {"v": 0.0, "why": "최근 1년 EPS 약 22% 증가, P/E 58이면 PEG 2.6. 좋은 회사, 비싼 값."}, "druckenmiller": {"v": 0.0, "why": "EPS가 직전 분기와 거의 같고 순이익률은 하락. 변곡이 멈췄다."}}}, {"t": "277810", "name": "레인보우로보틱스", "ret": -0.05169340463458105, "held": null, "sig": {"graham": {"v": -0.85, "why": "P/E 5,759. 이익 없는 회사에 붙은 가격이다."}, "buffett": {"v": -0.75, "why": "네 기간 연속 ROE 1% 안팎. 사업으로 볼 근거가 없다."}, "munger": {"v": -0.8, "why": "너무 어려운 더미도 아니다. 그냥 나쁜 거래다."}, "lynch": {"v": -0.7, "why": "EPS 성장이 보이지 않는다."}, "druckenmiller": {"v": 0.0, "why": "영업이익률 -6%, 개선 폭 미미. 비대칭 기회 없음."}}}, {"t": "086520", "name": "에코프로", "ret": -0.5077129443326627, "held": ["2026-04-01", "2026-11-16"], "sig": {"graham": {"v": -0.65, "why": "이익이 회복 중이지만 P/E 90, 부채비율 1.25. 안전마진이 없다."}, "buffett": {"v": 0.0, "why": "ROE 8%로 개선, 그러나 부채가 많고 기록이 들쭉날쭉하다."}, "munger": {"v": -0.6, "why": "레버리지가 그대로다. 좋아지는 숫자보다 위험이 먼저 보인다."}, "lynch": {"v": 0.55, "why": "EPS 전년 대비 +175%에 P/E 90, PEG 0.5. 진짜 턴어라운드지만 부채가 걸린다."}, "druckenmiller": {"v": 0.7, "why": "EPS 급가속, 마진 상승. 뚜렷한 변곡이 가격보다 앞서 있다."}}}, {"t": "247540", "name": "에코프로비엠", "ret": -0.5377728598732522, "held": null, "sig": {"graham": {"v": -0.8, "why": "P/E 834, 부채비율 1.57. 수익력 대비 터무니없는 가격."}, "buffett": {"v": -0.7, "why": "ROE 1%로 하락. 사업이 악화된다."}, "munger": {"v": -0.75, "why": "악화되는 마진에 높은 부채. 피한다."}, "lynch": {"v": -0.65, "why": "EPS 지수 하락, P/E 상승. 식어 가는 숫자에 비싼 값."}, "druckenmiller": {"v": -0.55, "why": "영업이익률 6%에서 4%로 꺾임, 레버리지 높음. 계좌가 터지는 조합."}}}, {"t": "036930", "name": "주성엔지니어링", "ret": 1.4055299539170507, "held": null, "sig": {"graham": {"v": -0.75, "why": "P/E 292, EPS 전년 대비 -15%. 안전마진 없음."}, "buffett": {"v": -0.65, "why": "ROE 5%, 영업이익률 0%. 평범한 사업에 비싼 가격."}, "munger": {"v": -0.7, "why": "순이익은 영업 외 요인일 가능성이 크다. 영업이익률 0%."}, "lynch": {"v": -0.6, "why": "EPS가 1년 전보다 낮은데 P/E 292."}, "druckenmiller": {"v": 0.0, "why": "바닥에서 EPS가 반등했지만 전년 대비로는 여전히 마이너스. 아직 이르다."}}}, {"t": "000250", "name": "삼천당제약", "ret": -0.7428763440860215, "held": null, "sig": {"graham": {"v": -0.7, "why": "P/E 309. 안전마진 없음."}, "buffett": {"v": -0.55, "why": "ROE 5%, 순이익률 하락. 평범한 사업."}, "munger": {"v": -0.6, "why": "수익률이 다시 꺾였다."}, "lynch": {"v": -0.55, "why": "이익이 제자리인데 P/E 309."}, "druckenmiller": {"v": 0.0, "why": "순이익률 10%에서 7%로 하락. 개선 추세가 멈췄다."}}}, {"t": "108490", "name": "로보티즈", "ret": 0.13857677902621712, "held": null, "sig": {"graham": {"v": -0.7, "why": "적자 지속. 탈락."}, "buffett": {"v": -0.65, "why": "손실이 커진다. 현금은 많지만 사업이 돈을 쓴다."}, "munger": {"v": -0.7, "why": "자본을 소모하는 사업."}, "lynch": {"v": -0.6, "why": "성장도 이익도 없다."}, "druckenmiller": {"v": -0.6, "why": "영업이익률 -20%로 악화 지속."}}}, {"t": "222800", "name": "심텍", "ret": 1.0207939508506616, "held": null, "sig": {"graham": {"v": -0.85, "why": "부채비율 1.87, 순손실 지속."}, "buffett": {"v": -0.75, "why": "영업은 나아지지만 부채가 더 늘었다."}, "munger": {"v": -0.8, "why": "부채가 계속 늘어난다."}, "lynch": {"v": -0.6, "why": "영업 개선은 보이지만 부채가 무겁다."}, "druckenmiller": {"v": 0.0, "why": "영업이익률 10%로 상승 추세. 순이익 전환 전이라 아직 이르다."}}}, {"t": "028300", "name": "HLB", "ret": -0.4058380414312618, "held": null, "sig": {"graham": {"v": -0.9, "why": "장부가치 지수 55, 부채비율 1.32. 탈락."}, "buffett": {"v": -0.85, "why": "손실과 부채 모두 악화."}, "munger": {"v": -0.9, "why": "변한 것이 없다."}, "lynch": {"v": -0.8, "why": "이익이 없다."}, "druckenmiller": {"v": -0.7, "why": "순손실률은 줄었지만 부채가 계속 오른다."}}}, {"t": "058470", "name": "리노공업", "ret": -0.5, "held": ["2026-04-01", "2026-11-16"], "sig": {"graham": {"v": 0.0, "why": "P/E 24, 무차입, 다섯 기간 꾸준한 흑자. 안전마진까지 조금 모자란다."}, "buffett": {"v": 0.75, "why": "ROE 23%, 영업이익률 49%가 다섯 기간 유지. 해자의 숫자다. 가격도 합리적이다."}, "munger": {"v": 0.7, "why": "분명히 훌륭한 사업이 바보 같지 않은 가격에 있다."}, "lynch": {"v": 0.8, "why": "EPS 전년 대비 +52%에 P/E 24. PEG 0.5, 전형적인 셋업."}, "druckenmiller": {"v": 0.0, "why": "전년 대비로는 강하지만 직전 분기보다 EPS가 낮다. 가속이 멈췄다."}}}], "asof": "2026-11-16"};
+const pct=x=>(x>0?"+":x<0?"−":"")+Math.abs(x*100).toFixed(1)+"%";
+const $=id=>document.getElementById(id);
+const m=D.m, ew=D.stocks.reduce((a,s)=>a+s.ret,0)/D.stocks.length, inv=D.inv.reduce((a,b)=>a+b,0)/D.inv.length;
+const setK=(id,v,signed=true)=>{const e=$(id);e.textContent=signed?pct(v):Math.round(v*100)+"%";if(signed)e.classList.add(v<0?"neg":"pos")};
+setK("k-fund",m.total_return_pct);setK("k-bench",m.benchmark_return_pct);setK("k-ew",ew);setK("k-inv",inv,false);
+$("period").textContent=D.dates[0].replaceAll("-",".")+" – "+D.dates[D.dates.length-1].replaceAll("-",".");
+$("asof").textContent=D.asof.slice(5).replace("-","월 ")+"일";
+// chart
+(function(){
+  const svg=$("chart"),W=820,H=300,L=56,R=12,T=12,B=28,ih=H-T-B,iw=W-L-R;
+  const all=D.nav.concat(D.bench),lo=Math.floor(Math.min(...all)/1e7)*1e7,hi=Math.ceil(Math.max(...all)/1e7)*1e7;
+  const x=i=>L+iw*i/(D.dates.length-1),y=v=>T+ih*(1-(v-lo)/(hi-lo));
+  const ns="http://www.w3.org/2000/svg",el=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+  // invested share as bars along the bottom (0..100% of a 60px band)
+  const band=60;D.inv.forEach((v,i)=>{if(v>0)el("rect",{x:x(i)-2,y:T+ih-band*v,width:4,height:band*v,fill:"var(--fund)","fill-opacity":.18})});
+  for(let v=lo;v<=hi;v+=1e7){el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--line)"});const t=el("text",{x:L-8,y:y(v)+4,"text-anchor":"end"});t.textContent=(v/1e8).toFixed(1)+"억"}
+  const path=a=>a.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join("");
+  el("path",{d:path(D.bench),fill:"none",stroke:"var(--bench)","stroke-width":2});
+  el("path",{d:path(D.nav),fill:"none",stroke:"var(--fund)","stroke-width":2.5});
+  const lastI=D.dates.length-1;
+  el("circle",{cx:x(lastI),cy:y(D.nav[lastI]),r:4,fill:"var(--fund)"});el("circle",{cx:x(lastI),cy:y(D.bench[lastI]),r:4,fill:"var(--bench)"});
+  let prev="";D.dates.forEach((d,i)=>{const mo=d.slice(5,7);if(mo!==prev){prev=mo;const t=el("text",{x:x(i),y:H-8,"text-anchor":"middle"});t.textContent=+mo+"월"}});
+})();
+// table
+const A=["graham","buffett","munger","lynch","druckenmiller"],AN={graham:"그레이엄",buffett:"버핏",munger:"멍거",lynch:"린치",druckenmiller:"드러켄밀러"};
+$("rows").innerHTML=D.stocks.slice().sort((a,b)=>b.ret-a.ret).map(s=>{
+  const chips=A.map(a=>{const v=s.sig[a].v,c=v>0?"b":v<0?"s":"";return `<span class="chip ${c}" title="${AN[a]}">${v>0?"사자 ":v<0?"팔자 ":"관망"}${v?Math.round(Math.abs(v)*100):""}</span>`}).join("");
+  const why=A.map(a=>`<span><b>${AN[a]}</b> ${s.sig[a].why||""}</span>`).join("");
+  const held=s.held?`<span class="held">보유</span><br><span class="num" style="font-size:12px;color:var(--muted)">${s.held[0].slice(5).replace("-",".")}–${s.held[1].slice(5).replace("-",".")}</span>`:`<span style="color:var(--muted)">–</span>`;
+  return `<tr><td><b>${s.name}</b><br><span class="num" style="font-size:12px;color:var(--muted)">${s.t}</span></td><td class="r num ${s.ret<0?"neg":"pos"}">${pct(s.ret)}</td><td>${held}</td><td><div class="chips">${chips}</div><details><summary>판단 이유 보기</summary><div class="why">${why}</div></details></td></tr>`}).join("");
+</script>

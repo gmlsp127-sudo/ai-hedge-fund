@@ -40,3 +40,18 @@ Financial Datasets 키는 필요 없습니다. 실행할 때마다 코스닥 시
 - **실적 서프라이즈 전략(PEAD)은 뺐습니다.** 과거 컨센서스 데이터가 없어서 earnings-drift를
   쓸 수 없고, 그 자리에 성장 팀을 넣었습니다.
 - 교육·연구용입니다. 실제 투자 판단에 쓰지 마세요.
+
+## API 키 없이 돌리기 (세션 판단)
+
+`--session-judge DIR`을 주면 API를 부르지 않습니다. 첫 실행은 에이전트가 보낼 프롬프트를
+`DIR/prompts.jsonl`에 모으고, 그 프롬프트에 대한 판단을 `DIR/answers.json`에 넣은 뒤
+다시 실행하면 실제 파이프라인이 그 판단으로 포트폴리오를 짭니다.
+
+```bash
+poetry run python examples/kosdaq/run_kosdaq.py 2026-04-01 --session-judge examples/kosdaq/session-judge
+```
+
+`session-judge/`에는 2026-04-01 ~ 2026-11-27 실행에 쓴 판단 150건(`judgments.py`,
+`answers.json`)이 들어 있습니다. Claude 세션이 회사 이름과 날짜를 가린 재무 숫자만 보고
+내린 판단이며, 결과 페이지는 `report/index.html`입니다. 같은 프롬프트를 API로 보내면
+판단이 달라질 수 있습니다.

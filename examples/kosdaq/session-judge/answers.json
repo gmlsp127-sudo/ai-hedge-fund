@@ -1,0 +1,752 @@
+{
+ "54e853f2ef38977c": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "P/E 130은 실적 기록이 2년뿐인 회사에 대한 희망의 값이다. 재무는 건전하지만 안전마진이 전혀 없다."
+ },
+ "09b4f420daf53813": {
+  "signal": "neutral",
+  "confidence": 55,
+  "reasoning": "ROE 39%, 영업이익률 50%는 해자의 흔적이지만 흑자 전환이 최근이다. P/E 130은 완벽을 요구한다."
+ },
+ "142920f459e263d4": {
+  "signal": "neutral",
+  "confidence": 50,
+  "reasoning": "좋은 한 해가 좋은 사업을 증명하지는 않는다. 2년 전 적자였다. 판단 보류."
+ },
+ "90ae9d84256889aa": {
+  "signal": "bearish",
+  "confidence": 85,
+  "reasoning": "P/E 2,400, 영업적자. 수익력이 없는 곳에 안전마진은 없다."
+ },
+ "7aef3fa033cf7e03": {
+  "signal": "bearish",
+  "confidence": 75,
+  "reasoning": "ROE 1~2%, 영업이익률 마이너스. 해자의 흔적이 없고 가격은 완벽을 요구한다."
+ },
+ "3e2d5d48e3c3b0d8": {
+  "signal": "bearish",
+  "confidence": 80,
+  "reasoning": "영업으로 돈을 못 버는 사업에 P/E 2,400. 멍청한 것을 믿으라는 가격이다."
+ },
+ "117bbea08e0e2fc5": {
+  "signal": "bearish",
+  "confidence": 75,
+  "reasoning": "적자에 부채비율 1.18. 재무가 약하면 전망과 무관하게 탈락이다."
+ },
+ "ae7dc3a3349185ce": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "ROE 마이너스, 부채 과다. 이해할 수 있는 해자가 없다."
+ },
+ "237daa60ae3b9b68": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "레버리지와 적자의 조합. 실패 경로가 선명하다."
+ },
+ "f465f09a64bf84a4": {
+  "signal": "bearish",
+  "confidence": 80,
+  "reasoning": "P/E 478, 부채비율 1.42. 약한 재무에 비싼 가격."
+ },
+ "ad33523d357e4e59": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "ROE 2%, 레버리지 높음. 투자할 사업의 질이 아니다."
+ },
+ "f15cf5a3ce05d5f6": {
+  "signal": "bearish",
+  "confidence": 75,
+  "reasoning": "부채 늘고 수익률 낮다. 뒤집어 보면 망하는 길이 보인다."
+ },
+ "b8ee10368e33f238": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "P/E 80, 이익이 직전 대비 급감. 이익 안정성이 없다."
+ },
+ "4f53fd1c76116844": {
+  "signal": "bearish",
+  "confidence": 60,
+  "reasoning": "ROE 20%에서 6%, 마진 반토막. 해자가 아니라 경기였다."
+ },
+ "cafd7084124e0e8c": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "한 해 좋았다가 무너졌다. 일관성이 없다."
+ },
+ "74e13ee8d6b10bd8": {
+  "signal": "bearish",
+  "confidence": 75,
+  "reasoning": "P/E 3,701. 이익 기록이 막 흑자로 돌아섰다."
+ },
+ "fe5976ee24299fbc": {
+  "signal": "bearish",
+  "confidence": 60,
+  "reasoning": "ROE 2%, 두 기간 적자. 해자의 증거가 없다."
+ },
+ "ad57fe9cde3e1592": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "사업이 자본을 벌지 못한다."
+ },
+ "1220838301fd6e8c": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "P/E 639, 이전 두 기간 적자. 이익 안정성 없음."
+ },
+ "a5edd25b02f0343a": {
+  "signal": "bearish",
+  "confidence": 60,
+  "reasoning": "이제 막 흑자. 장부가치 급증은 증자로 보이며 경영 성과가 아니다."
+ },
+ "a7fcd19f5283532b": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "한 번의 흑자로는 아무것도 증명되지 않는다."
+ },
+ "22b3205e2687b0d9": {
+  "signal": "bearish",
+  "confidence": 85,
+  "reasoning": "부채비율 1.81에 적자. 어떤 전망도 이를 상쇄하지 못한다."
+ },
+ "9fa14c9ba8b2998e": {
+  "signal": "bearish",
+  "confidence": 75,
+  "reasoning": "레버리지 높고 ROE -32%. 피한다."
+ },
+ "48953ce60ee25f04": {
+  "signal": "bearish",
+  "confidence": 80,
+  "reasoning": "부채와 적자의 조합. 실패가 기본 시나리오다."
+ },
+ "9a713053983d4956": {
+  "signal": "bearish",
+  "confidence": 90,
+  "reasoning": "매출의 세 배에 가까운 순손실, 장부가치 감소. 투자 대상이 아니다."
+ },
+ "3c60db91bd29afec": {
+  "signal": "bearish",
+  "confidence": 85,
+  "reasoning": "사업이 자본을 태운다. 해자도 이익도 없다."
+ },
+ "1e8b8da987bbc7ea": {
+  "signal": "bearish",
+  "confidence": 90,
+  "reasoning": "뻔한 실패 사례. 손대지 않는다."
+ },
+ "f4640a1e76ae1607": {
+  "signal": "bearish",
+  "confidence": 50,
+  "reasoning": "재무는 매우 튼튼하지만 P/E 47은 보수적 기준을 크게 넘는다. 과대평가는 하락 사실이다."
+ },
+ "04fa8f78e0aeace1": {
+  "signal": "neutral",
+  "confidence": 55,
+  "reasoning": "ROE 22%, 영업이익률 48%, 부채 거의 없음. 훌륭한 사업이나 P/E 47은 비싸다."
+ },
+ "be71defc21c3e587": {
+  "signal": "neutral",
+  "confidence": 55,
+  "reasoning": "세 기간 내내 일관된 품질. 가격만 마음에 안 든다."
+ },
+ "5bdbe46024e4167b": {
+  "signal": "neutral",
+  "confidence": 50,
+  "reasoning": "EPS가 1년에 약 60% 늘었지만 P/E 130이면 PEG 2를 넘는다. 이미 이야기 값을 치른다."
+ },
+ "4ed6a8e0ccc23c9b": {
+  "signal": "bullish",
+  "confidence": 70,
+  "reasoning": "매출 성장 110%, 영업이익률 25%에서 50%로 뚜렷한 변곡이다. 가속이 시장 기대보다 빠르다."
+ },
+ "3b8d2c629b5d55ec": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "이익이 없는데 이야기 값만 있다. 이렇게 돈을 잃는다."
+ },
+ "60ea89eddd2127e5": {
+  "signal": "neutral",
+  "confidence": 45,
+  "reasoning": "매출 성장은 77%로 가속했지만 영업적자. 변곡이 이익으로 번지지 않았다."
+ },
+ "eb663a6b7b36854a": {
+  "signal": "neutral",
+  "confidence": 35,
+  "reasoning": "턴어라운드일 수도 있지만 아직 이익이 없다. 무엇을 사는지 모르겠다."
+ },
+ "0785bd8eac226cbf": {
+  "signal": "bullish",
+  "confidence": 50,
+  "reasoning": "매출 성장 -57%에서 +9%, 영업이익률 흑자 전환. 초기 변곡이지만 부채가 무겁다."
+ },
+ "249007f5ca913150": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "성장 없음(매출 -9%), 부채 많음. 피해야 할 유형."
+ },
+ "ca592940c028ad08": {
+  "signal": "neutral",
+  "confidence": 50,
+  "reasoning": "매출이 줄었지만 손실은 축소. 방향이 섞여 있다."
+ },
+ "614dca07b918f11a": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "매출 -24%, 이익 급감인데 P/E 80. 식어 가는 이야기에 비싼 값."
+ },
+ "267c90d2abc53186": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "마진과 매출 모두 꺾였다. 명확한 하강 반전."
+ },
+ "4138f7f342af1b80": {
+  "signal": "bearish",
+  "confidence": 60,
+  "reasoning": "P/E 3,701은 이야기 값이다."
+ },
+ "f29f004e7d6b69dc": {
+  "signal": "neutral",
+  "confidence": 45,
+  "reasoning": "흑자 전환 직후. 변곡의 초입일 수 있으나 증거가 얇다."
+ },
+ "2d2ef49354583739": {
+  "signal": "bearish",
+  "confidence": 55,
+  "reasoning": "흑자 전환 직후 P/E 639. 범주를 정하기도 어렵다."
+ },
+ "0139cf8447bf55cc": {
+  "signal": "bullish",
+  "confidence": 50,
+  "reasoning": "영업이익률 -10%에서 +8%, 매출 성장 30%. 변곡 신호."
+ },
+ "a1b3268f70dc5e94": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "부채에 짓눌린 회사. 성장 이야기가 살아남기 어렵다."
+ },
+ "7259776edc3edf26": {
+  "signal": "neutral",
+  "confidence": 40,
+  "reasoning": "영업이익은 겨우 흑자, 순손실에 고레버리지. 지나간다."
+ },
+ "a61e685e70d25d0d": {
+  "signal": "bearish",
+  "confidence": 80,
+  "reasoning": "이익이 없는 회사. 무엇을 사는지 모른다."
+ },
+ "f5e18e0b188c73b3": {
+  "signal": "bearish",
+  "confidence": 75,
+  "reasoning": "손실 확대, 부채비율 상승. 계좌가 터지는 조합."
+ },
+ "5821682fd1cd59f5": {
+  "signal": "neutral",
+  "confidence": 50,
+  "reasoning": "EPS 약 34% 증가, P/E 47. PEG 1.4로 적정 이상."
+ },
+ "2c8bef6ddcc994e3": {
+  "signal": "bullish",
+  "confidence": 60,
+  "reasoning": "매출 성장 9%에서 34%로 가속. 마진 유지."
+ },
+ "309fb96728337c57": {
+  "signal": "bearish",
+  "confidence": 85,
+  "reasoning": "P/E 12,656. 수익력이 사실상 없다."
+ },
+ "ee1b92b1296e50c6": {
+  "signal": "bearish",
+  "confidence": 75,
+  "reasoning": "자본은 거의 늘지 않고 영업적자가 이어진다. 가격만 오른다."
+ },
+ "d0aee64d19f897bf": {
+  "signal": "bearish",
+  "confidence": 80,
+  "reasoning": "뒤집어 보면 실패 이유가 분명하다: 이익이 없다."
+ },
+ "d94b0bdf7e9464ca": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "P/E 286, 부채비율 1.20. 막 흑자로 돌아온 이익은 안정성이 없다."
+ },
+ "956e5d8648ad4b6f": {
+  "signal": "bearish",
+  "confidence": 60,
+  "reasoning": "ROE 3%, 부채 과다. 좋은 사업의 숫자가 아니다."
+ },
+ "745b6635ecd51d1a": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "한 분기 흑자는 증거가 아니다. 부채가 여전하다."
+ },
+ "85a0686bcb3e42a5": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "EPS가 제자리인데 P/E만 치솟았다. 주가가 실적에서 떨어져 나왔다."
+ },
+ "ec3145e98a601607": {
+  "signal": "neutral",
+  "confidence": 40,
+  "reasoning": "영업이익률 -7%로 정체. 추세 변화 없음."
+ },
+ "20e15d82ae509079": {
+  "signal": "neutral",
+  "confidence": 40,
+  "reasoning": "턴어라운드 진행 중, P/E 286. 아직 싸지 않다."
+ },
+ "f69e719491a19a36": {
+  "signal": "bullish",
+  "confidence": 55,
+  "reasoning": "영업이익률 8%, 순이익 흑자 전환. 개선 추세가 이어진다."
+ },
+ "6ea15893bd1d9350": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "P/E 115, 이익 안정성 기록 부족. 수익력은 인상적이나 가격이 안전마진을 지운다."
+ },
+ "5946fcfa858df760": {
+  "signal": "neutral",
+  "confidence": 55,
+  "reasoning": "ROE 44%, 순이익률 78%의 훌륭한 사업이지만 P/E 115는 지나친 가격이다."
+ },
+ "e0696de5f34950ff": {
+  "signal": "neutral",
+  "confidence": 55,
+  "reasoning": "품질은 분명해졌다. 하지만 이 가격은 믿기 어려운 것을 믿으라고 한다."
+ },
+ "7a8f49766909ebbb": {
+  "signal": "bearish",
+  "confidence": 85,
+  "reasoning": "P/E 5,759. 이익 없는 회사에 붙은 가격이다."
+ },
+ "b3e11c9efeb4718f": {
+  "signal": "bearish",
+  "confidence": 75,
+  "reasoning": "네 기간 연속 ROE 1% 안팎. 사업으로 볼 근거가 없다."
+ },
+ "fb317c792255f639": {
+  "signal": "bearish",
+  "confidence": 80,
+  "reasoning": "너무 어려운 더미도 아니다. 그냥 나쁜 거래다."
+ },
+ "ece40de8cd15909e": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "이익이 회복 중이지만 P/E 90, 부채비율 1.25. 안전마진이 없다."
+ },
+ "0d0eabe434ae96bf": {
+  "signal": "neutral",
+  "confidence": 45,
+  "reasoning": "ROE 8%로 개선, 그러나 부채가 많고 기록이 들쭉날쭉하다."
+ },
+ "e5735a4f9cfec3c9": {
+  "signal": "bearish",
+  "confidence": 60,
+  "reasoning": "레버리지가 그대로다. 좋아지는 숫자보다 위험이 먼저 보인다."
+ },
+ "581526ef0643cd4d": {
+  "signal": "bearish",
+  "confidence": 80,
+  "reasoning": "P/E 262, 부채비율 1.59로 상승. 탈락."
+ },
+ "bbb1b951be162378": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "레버리지가 계속 오른다. 이익률은 낮다."
+ },
+ "bb007bdc5859b01c": {
+  "signal": "bearish",
+  "confidence": 75,
+  "reasoning": "부채가 늘고 수익률은 3%. 평범 이하."
+ },
+ "215309c63703a5f6": {
+  "signal": "bearish",
+  "confidence": 80,
+  "reasoning": "P/E 1,147, 영업적자 전환. 수익력 상실."
+ },
+ "d2e13feed131cd1e": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "사업이 악화되고 있다. 영업이익률 -7%."
+ },
+ "b088263866b9a940": {
+  "signal": "bearish",
+  "confidence": 75,
+  "reasoning": "악화가 뚜렷하다. 손대지 않는다."
+ },
+ "3e2b1d78cf824c54": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "P/E 249. 재무는 무난하지만 가격이 수익력의 수십 배."
+ },
+ "729589ac9c934260": {
+  "signal": "neutral",
+  "confidence": 40,
+  "reasoning": "ROE 6%로 개선, 부채 적정. 다만 가격이 높고 기록이 짧다."
+ },
+ "0ecb47e94f3030a4": {
+  "signal": "bearish",
+  "confidence": 60,
+  "reasoning": "수익률이 좋아졌어도 6%다. 이 가격은 바보 같다."
+ },
+ "3ac49fa9e47e5a76": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "다시 적자. 이익이 불안정하다."
+ },
+ "579fec55b39e2e0e": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "흑자가 한 분기로 끝났다. 사업이 아니다."
+ },
+ "f62315b23daf5e40": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "뒤집어 봐도 성공 경로가 안 보인다."
+ },
+ "fb6e69853403e467": {
+  "signal": "bearish",
+  "confidence": 85,
+  "reasoning": "부채비율 1.83, 순손실. 탈락."
+ },
+ "b2f157f3da0f5906": {
+  "signal": "bearish",
+  "confidence": 75,
+  "reasoning": "ROE 마이너스 지속. 레버리지 해소 없음."
+ },
+ "94ed26e7581a4335": {
+  "signal": "bearish",
+  "confidence": 80,
+  "reasoning": "나아진 것이 없다."
+ },
+ "73931f9ca3a3b126": {
+  "signal": "bearish",
+  "confidence": 90,
+  "reasoning": "장부가치 계속 감소, 부채 증가. 탈락."
+ },
+ "967a1787e0f041cc": {
+  "signal": "bearish",
+  "confidence": 85,
+  "reasoning": "손실이 이어지고 부채가 늘었다."
+ },
+ "2f5668e39f7dfc2c": {
+  "signal": "bearish",
+  "confidence": 90,
+  "reasoning": "자본 소모가 계속된다."
+ },
+ "3e6bd49f1f92e1be": {
+  "signal": "neutral",
+  "confidence": 55,
+  "reasoning": "재무가 훌륭하고 이익이 안정적이다. P/E 29는 여전히 기준보다 높다."
+ },
+ "2cfd86d9d036b4ed": {
+  "signal": "bullish",
+  "confidence": 70,
+  "reasoning": "ROE 26%, 영업이익률 49%, 무차입. 공정한 가격의 훌륭한 회사."
+ },
+ "0e0ac2140327aa40": {
+  "signal": "bullish",
+  "confidence": 65,
+  "reasoning": "네 기간 일관된 고수익. 이 가격은 바보 같지 않다."
+ },
+ "e232d355eb50cfb9": {
+  "signal": "bearish",
+  "confidence": 55,
+  "reasoning": "EPS 성장 약 20%에 P/E 115. PEG 5 이상은 이야기에 돈을 내는 것이다."
+ },
+ "5aa928af0a22ce92": {
+  "signal": "bullish",
+  "confidence": 55,
+  "reasoning": "마진과 ROE가 계속 오르지만 EPS 증가 속도는 둔화. 아직은 상승 추세 쪽."
+ },
+ "2efabc2dc920a0ab": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "EPS 성장이 보이지 않는다."
+ },
+ "d9b65264c4a3ca27": {
+  "signal": "neutral",
+  "confidence": 40,
+  "reasoning": "영업이익률 -6%, 개선 폭 미미. 비대칭 기회 없음."
+ },
+ "c0d498b234a4bd7f": {
+  "signal": "bullish",
+  "confidence": 55,
+  "reasoning": "EPS 전년 대비 +175%에 P/E 90, PEG 0.5. 진짜 턴어라운드지만 부채가 걸린다."
+ },
+ "eb31076892e083df": {
+  "signal": "bullish",
+  "confidence": 70,
+  "reasoning": "EPS 급가속, 마진 상승. 뚜렷한 변곡이 가격보다 앞서 있다."
+ },
+ "83bff786c7eeb140": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "이익 성장 없이 부채만 늘었다."
+ },
+ "9a3b3f590be38b68": {
+  "signal": "neutral",
+  "confidence": 40,
+  "reasoning": "뚜렷한 추세 변화 없음."
+ },
+ "5c3cf11b8b56475d": {
+  "signal": "bearish",
+  "confidence": 75,
+  "reasoning": "이익이 증발했다. 이야기도 끝났다."
+ },
+ "94bcdfbcc417ee42": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "하강이 계속된다. 반등 신호 없음."
+ },
+ "852e35b73e100189": {
+  "signal": "bearish",
+  "confidence": 55,
+  "reasoning": "이익은 늘지만 P/E 249면 PEG가 매력적이지 않다."
+ },
+ "4cdbe7a8f7362c95": {
+  "signal": "bullish",
+  "confidence": 50,
+  "reasoning": "순이익률 5%에서 10%, ROE 세 배. 개선 추세가 보인다."
+ },
+ "b5cb1ff1d6d5a4a0": {
+  "signal": "bearish",
+  "confidence": 60,
+  "reasoning": "이익이 다시 사라졌다."
+ },
+ "95d945476aac761f": {
+  "signal": "bearish",
+  "confidence": 60,
+  "reasoning": "영업이익률 +8%에서 -16%로 반전. 상승 변곡이 실패했다."
+ },
+ "04529a3c3267b2c4": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "부채가 많고 이익이 없다."
+ },
+ "2c0b4c993fdbb2d5": {
+  "signal": "neutral",
+  "confidence": 45,
+  "reasoning": "영업이익률 1%에서 6%로 개선. 그러나 레버리지 때문에 비대칭이 아니다."
+ },
+ "acf9e3fe763205ad": {
+  "signal": "bearish",
+  "confidence": 80,
+  "reasoning": "이익의 흔적이 없다."
+ },
+ "85420c38f52dcdab": {
+  "signal": "bearish",
+  "confidence": 75,
+  "reasoning": "부채비율 1.15로 상승, ROE -54%. 악화와 레버리지."
+ },
+ "dbffef4b45b86a5d": {
+  "signal": "bullish",
+  "confidence": 55,
+  "reasoning": "EPS 약 24% 증가에 P/E 29. PEG 1.2, 괜찮은 이야기에 공정한 값."
+ },
+ "092bb8136214e036": {
+  "signal": "bullish",
+  "confidence": 60,
+  "reasoning": "EPS 계속 상승, 마진 확대. 상승 추세 유지."
+ },
+ "f31ae14e91c5f0e9": {
+  "signal": "bearish",
+  "confidence": 55,
+  "reasoning": "P/E 58로 내려왔지만 여전히 보수적 기준의 세 배다. 재무는 튼튼, 가격은 아니다."
+ },
+ "f39416c00971dc64": {
+  "signal": "neutral",
+  "confidence": 60,
+  "reasoning": "ROE 46%, 부채비율 0.36. 사업은 탁월하다. P/E 58은 아직 공정가격을 넘는다."
+ },
+ "b5f65124b89f1751": {
+  "signal": "neutral",
+  "confidence": 60,
+  "reasoning": "훌륭한 사업이지만 이 값에 사고 싶지는 않다."
+ },
+ "6ba8cc6bfa425719": {
+  "signal": "bearish",
+  "confidence": 80,
+  "reasoning": "P/E 834, 부채비율 1.57. 수익력 대비 터무니없는 가격."
+ },
+ "df6a1c9f1dbd25e9": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "ROE 1%로 하락. 사업이 악화된다."
+ },
+ "5b019d3620c56457": {
+  "signal": "bearish",
+  "confidence": 75,
+  "reasoning": "악화되는 마진에 높은 부채. 피한다."
+ },
+ "3ec282fb4cba592b": {
+  "signal": "bearish",
+  "confidence": 75,
+  "reasoning": "P/E 292, EPS 전년 대비 -15%. 안전마진 없음."
+ },
+ "42d29899431085f7": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "ROE 5%, 영업이익률 0%. 평범한 사업에 비싼 가격."
+ },
+ "a6e2e18fe9dcc9da": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "순이익은 영업 외 요인일 가능성이 크다. 영업이익률 0%."
+ },
+ "5f2d381eb9af9c0c": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "P/E 309. 안전마진 없음."
+ },
+ "da5900e871be32d5": {
+  "signal": "bearish",
+  "confidence": 55,
+  "reasoning": "ROE 5%, 순이익률 하락. 평범한 사업."
+ },
+ "055df18a595e3d1c": {
+  "signal": "bearish",
+  "confidence": 60,
+  "reasoning": "수익률이 다시 꺾였다."
+ },
+ "18bdfb7e7c94dbd2": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "적자 지속. 탈락."
+ },
+ "847701787220ece6": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "손실이 커진다. 현금은 많지만 사업이 돈을 쓴다."
+ },
+ "1397f4880df0fa20": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "자본을 소모하는 사업."
+ },
+ "0a3a9d6bd8bc124c": {
+  "signal": "bearish",
+  "confidence": 85,
+  "reasoning": "부채비율 1.87, 순손실 지속."
+ },
+ "41959c7af4fbdf75": {
+  "signal": "bearish",
+  "confidence": 75,
+  "reasoning": "영업은 나아지지만 부채가 더 늘었다."
+ },
+ "0572b20a7af6e2dc": {
+  "signal": "bearish",
+  "confidence": 80,
+  "reasoning": "부채가 계속 늘어난다."
+ },
+ "ea138190b2ae7118": {
+  "signal": "bearish",
+  "confidence": 90,
+  "reasoning": "장부가치 지수 55, 부채비율 1.32. 탈락."
+ },
+ "5a2249c495b087f4": {
+  "signal": "bearish",
+  "confidence": 85,
+  "reasoning": "손실과 부채 모두 악화."
+ },
+ "a039ae9628e9df3d": {
+  "signal": "bearish",
+  "confidence": 90,
+  "reasoning": "변한 것이 없다."
+ },
+ "b9083953db0d0699": {
+  "signal": "neutral",
+  "confidence": 60,
+  "reasoning": "P/E 24, 무차입, 다섯 기간 꾸준한 흑자. 안전마진까지 조금 모자란다."
+ },
+ "4b045fcc75d8193d": {
+  "signal": "bullish",
+  "confidence": 75,
+  "reasoning": "ROE 23%, 영업이익률 49%가 다섯 기간 유지. 해자의 숫자다. 가격도 합리적이다."
+ },
+ "7244c7026707a1a1": {
+  "signal": "bullish",
+  "confidence": 70,
+  "reasoning": "분명히 훌륭한 사업이 바보 같지 않은 가격에 있다."
+ },
+ "6c64799e6ed9c27c": {
+  "signal": "neutral",
+  "confidence": 50,
+  "reasoning": "최근 1년 EPS 약 22% 증가, P/E 58이면 PEG 2.6. 좋은 회사, 비싼 값."
+ },
+ "41af82b48ca512f9": {
+  "signal": "neutral",
+  "confidence": 50,
+  "reasoning": "EPS가 직전 분기와 거의 같고 순이익률은 하락. 변곡이 멈췄다."
+ },
+ "8c592b502d61020d": {
+  "signal": "bearish",
+  "confidence": 65,
+  "reasoning": "EPS 지수 하락, P/E 상승. 식어 가는 숫자에 비싼 값."
+ },
+ "41650ba8acdaa547": {
+  "signal": "bearish",
+  "confidence": 55,
+  "reasoning": "영업이익률 6%에서 4%로 꺾임, 레버리지 높음. 계좌가 터지는 조합."
+ },
+ "7cbbe11e322b6d81": {
+  "signal": "bearish",
+  "confidence": 60,
+  "reasoning": "EPS가 1년 전보다 낮은데 P/E 292."
+ },
+ "2723d0fda1008971": {
+  "signal": "neutral",
+  "confidence": 45,
+  "reasoning": "바닥에서 EPS가 반등했지만 전년 대비로는 여전히 마이너스. 아직 이르다."
+ },
+ "fcf46f04075a9c9b": {
+  "signal": "bearish",
+  "confidence": 55,
+  "reasoning": "이익이 제자리인데 P/E 309."
+ },
+ "c7f7cb20bfda43d1": {
+  "signal": "neutral",
+  "confidence": 45,
+  "reasoning": "순이익률 10%에서 7%로 하락. 개선 추세가 멈췄다."
+ },
+ "44f4c6eed6d58d7e": {
+  "signal": "bearish",
+  "confidence": 60,
+  "reasoning": "성장도 이익도 없다."
+ },
+ "3637b8d2d23ba0f7": {
+  "signal": "bearish",
+  "confidence": 60,
+  "reasoning": "영업이익률 -20%로 악화 지속."
+ },
+ "2a048610aaafe0c6": {
+  "signal": "bearish",
+  "confidence": 60,
+  "reasoning": "영업 개선은 보이지만 부채가 무겁다."
+ },
+ "56334a5230873c4d": {
+  "signal": "neutral",
+  "confidence": 50,
+  "reasoning": "영업이익률 10%로 상승 추세. 순이익 전환 전이라 아직 이르다."
+ },
+ "adccae09765b5ed9": {
+  "signal": "bearish",
+  "confidence": 80,
+  "reasoning": "이익이 없다."
+ },
+ "58dfb7f8d07766be": {
+  "signal": "bearish",
+  "confidence": 70,
+  "reasoning": "순손실률은 줄었지만 부채가 계속 오른다."
+ },
+ "8f1f1b28a6a04399": {
+  "signal": "bullish",
+  "confidence": 80,
+  "reasoning": "EPS 전년 대비 +52%에 P/E 24. PEG 0.5, 전형적인 셋업."
+ },
+ "2b085801028a1594": {
+  "signal": "neutral",
+  "confidence": 50,
+  "reasoning": "전년 대비로는 강하지만 직전 분기보다 EPS가 낮다. 가속이 멈췄다."
+ }
+}

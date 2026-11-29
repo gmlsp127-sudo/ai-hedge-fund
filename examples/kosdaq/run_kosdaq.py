@@ -41,6 +41,8 @@ def main() -> None:
     p.add_argument("end", nargs="?", default=None)
     p.add_argument("--top", type=int, default=10)
     p.add_argument("--mandate", default=str(HERE / "kosdaq-fund.yaml"))
+    p.add_argument("--session-judge", metavar="DIR",
+                   help="no API calls: collect prompts into DIR/prompts.jsonl and replay DIR/answers.json")
     args = p.parse_args()
     end = args.end or completed_through()
 
@@ -58,7 +60,15 @@ def main() -> None:
         w = {client.name(t): round(v, 3) for t, v in cycle.final_weights.items() if abs(v) > 1e-4}
         con.print(f"[{i + 1}/{n}] {cycle.as_of} NAV {cycle.nav:,.0f} {w}")
 
-    result = backtest_fund(Fund(spec, blind=True), args.start, end, client, universe, on_cycle=on_cycle)
+    if args.session_judge:
+        fund, judge = _session_fund(spec, Path(args.session_judge))
+    else:
+        fund, judge = Fund(spec, blind=True), None
+    result = backtest_fund(fund, args.start, end, client, universe, on_cycle=on_cycle)
+    if judge is not None:
+        n = judge.write_pending()
+        con.print(f"session judge: {len(judge.answers)} answers on file, {n} prompts still unanswered "
+                  f"(written to {judge.dir / 'prompts.jsonl'})")
 
     research = Path.home() / ".hedge-fund" / "research"
     research.mkdir(parents=True, exist_ok=True)
@@ -77,6 +87,26 @@ def main() -> None:
     con.print(analyst_table(card))
     con.print(strategy_table(card))
     con.print(f"[dim]saved to {path}[/]")
+
+
+def _session_fund(spec, workdir: Path):
+    """Build the fund's agents around SessionLLM; no provider key is read."""
+    import hedge_fund.signals.llm_agent as llm_agent
+    from hedge_fund.llm.cache import PromptCache
+    from session_llm import SessionLLM
+
+    from hedge_fund.fund.spec import ALPHA_MODEL_REGISTRY as REGISTRY
+
+    # The size percentile table is US market caps; Korean names go without it.
+    llm_agent.shared_breakpoints = lambda: None
+    judge = SessionLLM(workdir)
+    cache = PromptCache(workdir / "cache")
+    models = {}
+    for strategy in spec.strategies:
+        models[strategy.name] = [
+            REGISTRY[m.name](**m.params, llm=judge, cache=cache, blind=True) for m in strategy.models
+        ]
+    return Fund(spec, models=models, blind=True), judge
 
 
 if __name__ == "__main__":
